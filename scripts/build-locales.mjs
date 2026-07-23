@@ -21,7 +21,9 @@ const languages = [
     { code: "es", hreflang: "es", htmlLang: "es", dir: "ltr", flag: "🇪🇸", native: "Español" },
     { code: "it", hreflang: "it", htmlLang: "it", dir: "ltr", flag: "🇮🇹", native: "Italiano" },
     { code: "pt", hreflang: "pt", htmlLang: "pt", dir: "ltr", flag: "🇵🇹", native: "Português" },
-    { code: "tr", hreflang: "tr", htmlLang: "tr", dir: "ltr", flag: "🇹🇷", native: "Türkçe" }
+    { code: "tr", hreflang: "tr", htmlLang: "tr", dir: "ltr", flag: "🇹🇷", native: "Türkçe" },
+    { code: "vi", hreflang: "vi", htmlLang: "vi", dir: "ltr", flag: "🇻🇳", native: "Tiếng Việt" },
+    { code: "hi", hreflang: "hi", htmlLang: "hi", dir: "ltr", flag: "🇮🇳", native: "हिंदी" }
 ];
 
 const blogLinks = [
@@ -1316,6 +1318,162 @@ const content = {
             linkedin: "LinkedIn: Raihan Barishifa"
         },
         footer: "© 2026 Raihan Barishifa. Tüm hakları saklıdır."
+    },
+    vi: {
+        metaDescription: "Cổng cá nhân của Raihan Barishifa: bài viết, dự án, sản phẩm số và kênh liên hệ trong một trang dễ dùng hơn.",
+        metaKeywords: "Raihan Barishifa, địa chính trị, phát triển quốc gia, blog, dự án, sản phẩm",
+        ogDescription: "Chào mừng đến với cổng cá nhân của Raihan Barishifa. Truy cập nhanh bài viết, dự án, sản phẩm và liên hệ.",
+        brandTitle: "Cổng Raihan Barishifa",
+        aria: {
+            mainNav: "Điều hướng chính",
+            searchDrawer: "Ngăn tìm kiếm",
+            openSearch: "Mở tìm kiếm",
+            openNav: "Mở điều hướng",
+            quickAccess: "Truy cập nhanh",
+            chooseLanguage: "Chọn ngôn ngữ",
+            languageList: "Tùy chọn ngôn ngữ"
+        },
+        nav: ["Trang chủ", "Giới thiệu", "Blog", "Dự án", "Sản phẩm", "Liên hệ"],
+        searchPlaceholder: "Tìm kiếm...",
+        hero: {
+            eyebrow: "Chào mừng",
+            title: "Tất cả kênh của Raihan Barishifa trong một trang ngắn gọn.",
+            body: "Dùng điều hướng nhanh, tìm nội dung phù hợp và truy cập thẳng vào blog, dự án cùng sản phẩm số mà không cần mở nhiều trang.",
+            primary: "Xem Sản phẩm",
+            secondary: "Liên hệ Tôi"
+        },
+        quick: {
+            title: "Truy cập nhanh",
+            blog: "RaiBari Blog ↗",
+            search: "Tìm kiếm Internet ↗",
+            email: "ask@raihanbarishifa.net"
+        },
+        filter: {
+            all: "Đang hiển thị tất cả mục.",
+            results: "Đang hiển thị {count} kết quả cho \"{query}\"."
+        },
+        about: {
+            title: "Giới thiệu về Tôi",
+            body: "Tôi quan tâm đến địa chính trị, phát triển quốc gia, hạ tầng giao thông, văn học và ngôn ngữ. Trang này là không gian để chia sẻ ý tưởng, thử nghiệm và các sáng kiến đang được phát triển."
+        },
+        blogTitle: "Bài viết Blog Nổi bật",
+        blogCards: [
+            ["Lời mở đầu", "Phần giới thiệu chính thức của RaiBari Blog và bối cảnh viết.", "Đọc bài blog ↗"],
+            ["Những lỗi phổ biến khi học ngôn ngữ", "Ghi chú thực tế để quá trình học ngôn ngữ hiệu quả hơn.", "Đọc bài blog ↗"],
+            ["Nếu Nusantara \"Không bị đô hộ\"", "Khám phá các kịch bản lịch sử thay thế và tác động của chúng ngày nay.", "Đọc bài blog ↗"]
+        ],
+        projectsTitle: "Dự án & Nghiên cứu",
+        projects: [
+            "Ảnh hưởng của siêu hình học đối với sự tiến bộ của quốc gia",
+            "Ký hiệu học, mã hóa màu và phát triển hạ tầng",
+            "Ảnh hưởng của thủ đô quốc gia đối với hiệu quả chính trị",
+            "Siêu trung tâm Thủ đô Nusantara",
+            "Hành lang Jakarta-Bandung-Cirebon",
+            "Hành lang Singapore-Batam-Sumatra",
+            "Mạng lưới hạ tầng giao thông và viễn thông Đông Nam Á",
+            "Vùng Nusantara Mở rộng: hội nhập Đông Nam Á dựa trên Hiệp ước Nusantara",
+            "Cơ chế phòng thủ chung ASEAN (ACDA)",
+            "Cơ quan hợp tác thực thi pháp luật ASEAN (ASEANAPOL)",
+            "Từ điển Komodo: ứng dụng từ điển song ngữ Indonesia-Anh và Anh-Indonesia",
+            "Tìm kiếm A.I. đa phương thức",
+            "Công cụ tóm tắt video"
+        ],
+        productsTitle: "Sản phẩm Số",
+        productCards: [
+            ["Tìm kiếm Internet", "Công cụ tìm kiếm nhanh để khám phá web từ một giao diện.", "Mở sản phẩm ↗"],
+            ["Sách: Chiến lược và Kỹ thuật Xây dựng Quốc gia", "Tài liệu học tập cho Indonesia.", "Mở sản phẩm ↗"],
+            ["Sách \"Celah Malaka\"", "Theo dõi bất bình đẳng kinh tế và cơ hội chiến lược.", "Mở sản phẩm ↗"],
+            ["Khóa học Dịch thuật Ngôn ngữ", "\"Khung Dịch thuật Chuyên nghiệp\"", "Mở sản phẩm ↗"],
+            ["Khóa học Hiểu biết Chức năng & Giao tiếp", "\"Trí tuệ Giao tiếp Toàn cầu\"", "Mở sản phẩm ↗"]
+        ],
+        contactTitle: "Liên hệ & Mạng xã hội",
+        contact: {
+            email: "Email: ask@raihanbarishifa.net",
+            facebook: "Facebook: Raihan Barishifa",
+            twitter: "X (Twitter): @raihanbari98",
+            instagram: "Instagram: @raihanbari98",
+            tiktok: "TikTok: raihanbari98",
+            linkedin: "LinkedIn: Raihan Barishifa"
+        },
+        footer: "© 2026 Raihan Barishifa. Bảo lưu mọi quyền."
+    },
+    hi: {
+        metaDescription: "Raihan Barishifa का निजी पोर्टल: लेख, परियोजनाएं, डिजिटल उत्पाद और संपर्क चैनल एक अधिक आसान पेज में।",
+        metaKeywords: "Raihan Barishifa, भू-राजनीति, राष्ट्रीय विकास, ब्लॉग, परियोजनाएं, उत्पाद",
+        ogDescription: "Raihan Barishifa के निजी पोर्टल में आपका स्वागत है। लेखों, परियोजनाओं, उत्पादों और संपर्क तक तेज पहुंच।",
+        brandTitle: "Raihan Barishifa पोर्टल",
+        aria: {
+            mainNav: "मुख्य नेविगेशन",
+            searchDrawer: "खोज पैनल",
+            openSearch: "खोज खोलें",
+            openNav: "नेविगेशन खोलें",
+            quickAccess: "त्वरित पहुंच",
+            chooseLanguage: "भाषा चुनें",
+            languageList: "भाषा विकल्प"
+        },
+        nav: ["होम", "परिचय", "ब्लॉग", "परियोजनाएं", "उत्पाद", "संपर्क"],
+        searchPlaceholder: "खोजें...",
+        hero: {
+            eyebrow: "स्वागत है",
+            title: "Raihan Barishifa के सभी चैनल एक संक्षिप्त पेज पर।",
+            body: "त्वरित नेविगेशन का उपयोग करें, संबंधित सामग्री खोजें और कई पेज खोले बिना सीधे ब्लॉग, परियोजनाओं और डिजिटल उत्पादों तक पहुंचें।",
+            primary: "उत्पाद देखें",
+            secondary: "मुझसे संपर्क करें"
+        },
+        quick: {
+            title: "त्वरित पहुंच",
+            blog: "RaiBari Blog ↗",
+            search: "इंटरनेट खोज ↗",
+            email: "ask@raihanbarishifa.net"
+        },
+        filter: {
+            all: "सभी आइटम दिखाए जा रहे हैं।",
+            results: "\"{query}\" के लिए {count} परिणाम दिखाए जा रहे हैं।"
+        },
+        about: {
+            title: "मेरे बारे में",
+            body: "मुझे भू-राजनीति, राष्ट्रीय विकास, परिवहन अवसंरचना, साहित्य और भाषाओं में रुचि है। यह साइट विचारों, प्रयोगों और विकसित हो रही पहलों को साझा करने का स्थान है।"
+        },
+        blogTitle: "चयनित ब्लॉग लेख",
+        blogCards: [
+            ["आरंभिक टिप्पणी", "RaiBari Blog का आधिकारिक परिचय और लेखन की पृष्ठभूमि।", "ब्लॉग लेख पढ़ें ↗"],
+            ["भाषा सीखने में सामान्य गलतियां", "भाषा सीखने की प्रक्रिया को अधिक प्रभावी बनाने के लिए व्यावहारिक नोट्स।", "ब्लॉग लेख पढ़ें ↗"],
+            ["यदि Nusantara \"उपनिवेशित नहीं हुआ होता\"", "वैकल्पिक इतिहास परिदृश्यों और आज उनके प्रभावों की पड़ताल।", "ब्लॉग लेख पढ़ें ↗"]
+        ],
+        projectsTitle: "परियोजनाएं और शोध",
+        projects: [
+            "राज्य की प्रगति पर तत्त्वमीमांसा का प्रभाव",
+            "संकेत-विज्ञान, रंग कोडिंग और अवसंरचना विकास",
+            "राजनीतिक प्रदर्शन पर राष्ट्रीय राजधानी का प्रभाव",
+            "Nusantara राजधानी सुपरहब",
+            "जकार्ता-बांडुंग-चिरेबोन गलियारा",
+            "सिंगापुर-बातम-सुमात्रा गलियारा",
+            "दक्षिण-पूर्व एशिया परिवहन और दूरसंचार अवसंरचना नेटवर्क",
+            "ग्रेटर Nusantara क्षेत्र: Nusantara संधि के आधार पर दक्षिण-पूर्व एशिया का एकीकरण",
+            "ASEAN साझा रक्षा व्यवस्था (ACDA)",
+            "ASEAN कानून प्रवर्तन सहयोग एजेंसी (ASEANAPOL)",
+            "Komodo Dictionary: इंडोनेशियाई-अंग्रेजी और अंग्रेजी-इंडोनेशियाई द्विभाषी शब्दकोश ऐप",
+            "बहु-मोडल A.I. खोज",
+            "वीडियो सारांशक"
+        ],
+        productsTitle: "डिजिटल उत्पाद",
+        productCards: [
+            ["इंटरनेट खोज", "एक ही इंटरफेस से वेब खोजने के लिए तेज खोज उपकरण।", "उत्पाद खोलें ↗"],
+            ["पुस्तक: राष्ट्र निर्माण की रणनीति और तकनीकें", "इंडोनेशिया के लिए अध्ययन सामग्री।", "उत्पाद खोलें ↗"],
+            ["पुस्तक \"Celah Malaka\"", "आर्थिक असमानता और रणनीतिक अवसरों का अध्ययन।", "उत्पाद खोलें ↗"],
+            ["भाषा अनुवाद पाठ्यक्रम", "\"व्यावसायिक अनुवाद ढांचा\"", "उत्पाद खोलें ↗"],
+            ["कार्यात्मक साक्षरता और संचार पाठ्यक्रम", "\"वैश्विक संचार बुद्धिमत्ता\"", "उत्पाद खोलें ↗"]
+        ],
+        contactTitle: "संपर्क और सोशल मीडिया",
+        contact: {
+            email: "ईमेल: ask@raihanbarishifa.net",
+            facebook: "Facebook: Raihan Barishifa",
+            twitter: "X (Twitter): @raihanbari98",
+            instagram: "Instagram: @raihanbari98",
+            tiktok: "TikTok: raihanbari98",
+            linkedin: "LinkedIn: Raihan Barishifa"
+        },
+        footer: "© 2026 Raihan Barishifa. सर्वाधिकार सुरक्षित."
     }
 };
 
