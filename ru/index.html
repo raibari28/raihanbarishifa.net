@@ -89,24 +89,24 @@
                                 <span>Русский</span>
                             </summary>
                             <ul class="language-links" aria-label="Варианты языка">
-                                <li><a href="/id/"><span aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></a></li>
-                                <li><a href="/ms/"><span aria-hidden="true">🇲🇾</span><span>Bahasa Melayu</span></a></li>
-                                <li><a href="/en/"><span aria-hidden="true">🇬🇧</span><span>English</span></a></li>
-                                <li><a href="/th/"><span aria-hidden="true">🇹🇭</span><span>ภาษาไทย</span></a></li>
-                                <li><a href="/zh/"><span aria-hidden="true">🇨🇳</span><span>中文</span></a></li>
-                                <li><a href="/ja/"><span aria-hidden="true">🇯🇵</span><span>日本語</span></a></li>
-                                <li><a href="/ko/"><span aria-hidden="true">🇰🇷</span><span>한국어</span></a></li>
-                                <li><a href="/ar/"><span aria-hidden="true">🇸🇦</span><span>العربية</span></a></li>
-                                <li><a href="/ru/" aria-current="page"><span aria-hidden="true">🇷🇺</span><span>Русский</span></a></li>
-                                <li><a href="/nl/"><span aria-hidden="true">🇳🇱</span><span>Nederlands</span></a></li>
-                                <li><a href="/de/"><span aria-hidden="true">🇩🇪</span><span>Deutsch</span></a></li>
-                                <li><a href="/fr/"><span aria-hidden="true">🇫🇷</span><span>Français</span></a></li>
-                                <li><a href="/es/"><span aria-hidden="true">🇪🇸</span><span>Español</span></a></li>
-                                <li><a href="/it/"><span aria-hidden="true">🇮🇹</span><span>Italiano</span></a></li>
-                                <li><a href="/pt/"><span aria-hidden="true">🇵🇹</span><span>Português</span></a></li>
-                                <li><a href="/tr/"><span aria-hidden="true">🇹🇷</span><span>Türkçe</span></a></li>
-                                <li><a href="/vi/"><span aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></a></li>
-                                <li><a href="/hi/"><span aria-hidden="true">🇮🇳</span><span>हिंदी</span></a></li>
+                                <li><a href="/id/" data-language-switch><span aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></a></li>
+                                <li><a href="/ms/" data-language-switch><span aria-hidden="true">🇲🇾</span><span>Bahasa Melayu</span></a></li>
+                                <li><a href="/en/" data-language-switch><span aria-hidden="true">🇬🇧</span><span>English</span></a></li>
+                                <li><a href="/th/" data-language-switch><span aria-hidden="true">🇹🇭</span><span>ภาษาไทย</span></a></li>
+                                <li><a href="/zh/" data-language-switch><span aria-hidden="true">🇨🇳</span><span>中文</span></a></li>
+                                <li><a href="/ja/" data-language-switch><span aria-hidden="true">🇯🇵</span><span>日本語</span></a></li>
+                                <li><a href="/ko/" data-language-switch><span aria-hidden="true">🇰🇷</span><span>한국어</span></a></li>
+                                <li><a href="/ar/" data-language-switch><span aria-hidden="true">🇸🇦</span><span>العربية</span></a></li>
+                                <li><a href="/ru/" data-language-switch aria-current="page"><span aria-hidden="true">🇷🇺</span><span>Русский</span></a></li>
+                                <li><a href="/nl/" data-language-switch><span aria-hidden="true">🇳🇱</span><span>Nederlands</span></a></li>
+                                <li><a href="/de/" data-language-switch><span aria-hidden="true">🇩🇪</span><span>Deutsch</span></a></li>
+                                <li><a href="/fr/" data-language-switch><span aria-hidden="true">🇫🇷</span><span>Français</span></a></li>
+                                <li><a href="/es/" data-language-switch><span aria-hidden="true">🇪🇸</span><span>Español</span></a></li>
+                                <li><a href="/it/" data-language-switch><span aria-hidden="true">🇮🇹</span><span>Italiano</span></a></li>
+                                <li><a href="/pt/" data-language-switch><span aria-hidden="true">🇵🇹</span><span>Português</span></a></li>
+                                <li><a href="/tr/" data-language-switch><span aria-hidden="true">🇹🇷</span><span>Türkçe</span></a></li>
+                                <li><a href="/vi/" data-language-switch><span aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></a></li>
+                                <li><a href="/hi/" data-language-switch><span aria-hidden="true">🇮🇳</span><span>हिंदी</span></a></li>
                             </ul>
                         </details>
                     </li>
@@ -245,6 +245,29 @@
     <p>© 2026 Raihan Barishifa. Все права защищены.</p>
 </footer>
 
+<script>
+    // Preserve the current section when the equivalent section exists in the
+    // destination locale. Otherwise the plain locale URL opens its homepage.
+    document.querySelectorAll("[data-language-switch]").forEach(link => {
+        link.addEventListener("click", () => {
+            const currentHash = window.location.hash;
+            if (!currentHash) return;
+
+            let sectionId;
+            try {
+                sectionId = decodeURIComponent(currentHash.slice(1));
+            } catch {
+                return;
+            }
+
+            if (!sectionId || !document.getElementById(sectionId)) return;
+
+            const destination = new URL(link.href, window.location.href);
+            destination.hash = sectionId;
+            link.href = destination.href;
+        });
+    });
+</script>
 <script src="../scroll-center.js"></script>
 </body>
 </html>
