@@ -1477,6 +1477,55 @@ const content = {
     }
 };
 
+// Keep the locale registry and translation catalogue in sync so adding a language
+// is a deliberate, validated change rather than a partially generated locale.
+const validateLocaleConfiguration = () => {
+    const codes = languages.map(language => language.code);
+    if (!codes.includes("id")) {
+        throw new Error('The default Indonesian locale ("id") must remain configured.');
+    }
+    if (new Set(codes).size !== codes.length) {
+        throw new Error("Locale codes must be unique.");
+    }
+
+    for (const language of languages) {
+        if (!/^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/.test(language.code)) {
+            throw new Error(`Invalid locale code: ${language.code}`);
+        }
+        if (!language.hreflang || !language.htmlLang || !language.native || !language.flag) {
+            throw new Error(`Locale metadata is incomplete for "${language.code}".`);
+        }
+
+        const translation = content[language.code];
+        if (!translation) {
+            throw new Error(`Missing content["${language.code}"] translation catalogue.`);
+        }
+        const requiredFields = [
+            "metaDescription", "metaKeywords", "ogDescription", "brandTitle", "aria",
+            "nav", "searchPlaceholder", "hero", "quick", "filter", "about", "blogTitle",
+            "blogCards", "projectsTitle", "projects", "productsTitle", "productCards",
+            "contactTitle", "contact", "footer"
+        ];
+        for (const field of requiredFields) {
+            if (translation[field] === undefined || translation[field] === null) {
+                throw new Error(`Missing "${field}" translation for locale "${language.code}".`);
+            }
+        }
+        if (translation.blogCards.length !== blogLinks.length ||
+            translation.projects.length !== projectKeywords.length ||
+            translation.productCards.length !== productLinks.length) {
+            throw new Error(`Translation array lengths do not match shared content for "${language.code}".`);
+        }
+    }
+
+    const unknownTranslations = Object.keys(content).filter(code => !codes.includes(code));
+    if (unknownTranslations.length) {
+        throw new Error(`Translation catalogues without locale metadata: ${unknownTranslations.join(", ")}`);
+    }
+};
+
+validateLocaleConfiguration();
+
 const escapeHtml = (value = "") => String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -1503,7 +1552,7 @@ const renderLanguageMenu = currentCode => {
                                 <span>${escapeHtml(currentLanguage.native)}</span>
                             </summary>
                             <ul class="language-links" aria-label="${escapeHtml(t.aria.languageList)}">
-${languages.map(language => `                                <li><a href="${languagePath(language.code)}"${language.code === currentCode ? " aria-current=\"page\"" : ""}><span aria-hidden="true">${language.flag}</span><span>${escapeHtml(language.native)}</span></a></li>`).join("\n")}
+${languages.map(language => `                                <li><a href="${languagePath(language.code)}" data-language-switch${language.code === currentCode ? " aria-current=\"page\"" : ""}><span aria-hidden="true">${language.flag}</span><span>${escapeHtml(language.native)}</span></a></li>`).join("\n")}
                             </ul>
                         </details>
                     </li>`;
@@ -1674,6 +1723,29 @@ ${renderProductCards(t)}
     <p>${escapeHtml(t.footer)}</p>
 </footer>
 
+<script>
+    // Preserve the current section when the equivalent section exists in the
+    // destination locale. Otherwise the plain locale URL opens its homepage.
+    document.querySelectorAll("[data-language-switch]").forEach(link => {
+        link.addEventListener("click", () => {
+            const currentHash = window.location.hash;
+            if (!currentHash) return;
+
+            let sectionId;
+            try {
+                sectionId = decodeURIComponent(currentHash.slice(1));
+            } catch {
+                return;
+            }
+
+            if (!sectionId || !document.getElementById(sectionId)) return;
+
+            const destination = new URL(link.href, window.location.href);
+            destination.hash = sectionId;
+            link.href = destination.href;
+        });
+    });
+</script>
 <script src="${assetPrefix}scroll-center.js"></script>
 </body>
 </html>
